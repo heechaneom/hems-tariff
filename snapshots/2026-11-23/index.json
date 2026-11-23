@@ -1,6 +1,6 @@
 {
  "date": "2026-11-23",
- "collected_at": "2026-11-23 10:07 KST",
+ "collected_at": "2026-11-23 16:58 KST",
  "items": [
   {
    "name": "kepco_notice",
@@ -8,7 +8,7 @@
    "url": "https://www.kepco.co.kr/home/media/newsroom/notice/boardList.do?boardMngNo=14",
    "kind": "html",
    "status": 200,
-   "bytes": 2108,
+   "bytes": 2111,
    "title": "공지사항 | 뉴스룸 | 홍보센터 | 한국전력공사"
   },
   {
@@ -17,7 +17,7 @@
    "url": "https://www.kepco.co.kr/home/disclosure/regulations/revision/revision/boardList.do?boardMngNo=69",
    "kind": "html",
    "status": 200,
-   "bytes": 1024,
+   "bytes": 1001,
    "title": "제ㆍ개정 예고 | 내부규정 | 정보공개 | 한국전력공사"
   },
   {
@@ -35,7 +35,7 @@
    "url": "https://www.korea.kr/news/policyNewsList.do?srchWord=%EC%A0%84%EA%B8%B0%EC%9A%94%EA%B8%88",
    "kind": "html",
    "status": 200,
-   "bytes": 4989,
+   "bytes": 7805,
    "title": "정책뉴스 | 뉴스 | 대한민국 정책브리핑"
   },
   {
@@ -44,7 +44,7 @@
    "url": "https://www.korea.kr/news/policyNewsList.do?srchWord=%EC%88%98%EC%9A%94%EB%B0%98%EC%9D%91",
    "kind": "html",
    "status": 200,
-   "bytes": 4956,
+   "bytes": 7772,
    "title": "정책뉴스 | 뉴스 | 대한민국 정책브리핑"
   },
   {
@@ -53,7 +53,7 @@
    "url": "https://www.korea.kr/news/policyNewsList.do?srchWord=%EC%97%90%EB%84%88%EC%A7%80%EC%BA%90%EC%8B%9C%EB%B0%B1",
    "kind": "html",
    "status": 200,
-   "bytes": 3729,
+   "bytes": 6545,
    "title": "정책뉴스 | 뉴스 | 대한민국 정책브리핑"
   },
   {
