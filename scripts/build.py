@@ -12,6 +12,8 @@ OUT = os.path.join(ROOT, 'docs', 'index.html')
 
 def main():
     if '--all' in sys.argv:
+        # openpyxl 저장본을 Excel이 '복구' 경고 없이 열도록 정리한 뒤 추출
+        subprocess.check_call([sys.executable, os.path.join(ROOT, 'scripts', 'xlsx_fix.py')])
         subprocess.check_call([sys.executable, os.path.join(ROOT, 'scripts', 'extract.py')])
     t = open(TPL, encoding='utf-8').read()
     D = json.load(open(DATA, encoding='utf-8'))

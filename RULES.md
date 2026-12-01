@@ -69,6 +69,7 @@ MODE: edit
 5. 새 근거는 `출처` 시트 맨 아래에 다음 ID(S39, S40…)로 추가하고, 셀의 근거 표기에 그 ID를 쓴다. 등급: 한전·전력거래소·정부 = A, 언론 = B.
 6. `변경이력` C1을 v(N+1), E1을 오늘 날짜로 올린다. 의사결정요약 A2의 기준일도 같은 날짜로.
 7. `wb.calculation.fullCalcOnLoad = True`로 저장한다.
+   (저장 후 `build.py --all`이 `scripts/xlsx_fix.py`를 자동 실행해 Excel '복구' 경고 원인 — 한글·공백이 든 링크 주소, 웹 주소가 아닌 링크, 쓰이지 않는 행 스타일 — 을 정리한다. 새 출처 링크는 http(s) 주소만 넣는다.)
 8. `python scripts/build.py --all` 실행 → `data/data.json`, `docs/index.html` 갱신. 오류 나면 엑셀·docs 변경을 버리고(`git checkout -- data docs template archive`) 커밋하지 않으며, 메일 결론에 "반영 실패 — 오류: …"를 적는다.
    현황판 반영 범위: 엑셀 값 → data.json → 화면은 build로 자동. 템플릿에 박힌 숫자 문구는 3항대로 값만 바꾼다. **새 카드·새 탭·새 표·배치 변경 같은 화면 구조 변경은 하지 않는다**(→ "구조 변경 필요"로 알림).
 9. 변경 셀이 많으면 `scripts/update_vN.py` 일회성 스크립트로 만들어 실행하고 함께 커밋한다(`scripts/update_v15.py` 참고: 수식 셀 거부, 변경이력 자동 기록).
