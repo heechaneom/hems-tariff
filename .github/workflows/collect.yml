@@ -1,7 +1,9 @@
 name: collect-sources
 on:
   schedule:
-    - cron: '30 0 * * 1'    # 매주 월요일 09:30 KST (루틴 10:00 직전)
+    # GitHub 예약 실행은 매주 5~8시간 늦게 돌았다(09:30 예약 → 실제 14:00~17:49 KST).
+    # 그래서 월요일 00:07 KST(일 15:07 UTC)로 당김 — 늦어져도 루틴(10:00) 전에 끝나게. 정각·30분은 혼잡해 피함.
+    - cron: '7 15 * * 0'
   workflow_dispatch:         # 수동 실행 버튼
 permissions:
   contents: write
@@ -15,13 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests
+      - run: pip install requests openpyxl
       - run: python scripts/collect.py
       - name: commit snapshots
         run: |
           git config user.name "collector"
           git config user.email "collector@hems-tariff"
-          git add snapshots
+          git add snapshots evidence
           if git diff --cached --quiet; then
             echo "no change"; exit 0
           fi
