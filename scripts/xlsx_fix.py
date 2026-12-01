@@ -48,6 +48,22 @@ def fix_sheet(xml: str, drop: set):
         n += k
     xml = re.sub(r'<hyperlinks>\s*</hyperlinks>|<hyperlinks/>', '', xml)
 
+    # 빈 글자 셀(<c t="inlineStr"/>): Excel은 <is> 없는 inlineStr을 손상으로 본다 → 빈 셀로
+    xml, k = re.subn(r'(<c\b[^>]*?)\s+t="inlineStr"(\s*/>|>\s*</c>)', lambda m: m.group(1) + ('/>' if '/' in m.group(2) else '></c>'), xml)
+    n += k
+
+    # "="로 시작하는 글자가 수식으로 저장된 셀(따옴표 밖에 한글이 있는 수식) → 글자 셀로 (Excel '수식 제거' 복구 원인)
+    def textish(m):
+        nonlocal n
+        attrs, f = m.group(1), m.group(2)
+        body = re.sub(r"'[^']*'|&quot;.*?&quot;|\"[^\"]*\"", '', unescape(f, {'&quot;': '"'}))
+        if not re.search(r'[^\x00-\x7f]', body):
+            return m.group(0)
+        n += 1
+        attrs = re.sub(r'\st="[^"]*"', '', attrs)
+        return f'<c{attrs} t="inlineStr"><is><t xml:space="preserve">={f}</t></is></c>'
+    xml = re.sub(r'<c\b([^>]*)><f>([^<]*)</f>(?:<v>[^<]*</v>|<v/>)?</c>', textish, xml)
+
     def row(m):
         nonlocal n
         t = m.group(0)
