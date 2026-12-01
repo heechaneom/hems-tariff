@@ -161,6 +161,18 @@ def collect_kpx_dr(index: dict):
     index['items'].append(rec)
 
 
+KEEP_SNAPSHOTS = 5  # 최근 5주(약 한 달)치만 남김. 루틴은 직전·오늘 2개만 비교하고, 지운 것도 git 이력에는 남아 있다.
+
+
+def prune_snapshots(keep: int = KEEP_SNAPSHOTS):
+    base = os.path.join(ROOT, 'snapshots')
+    days = sorted(d for d in os.listdir(base) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d))
+    import shutil
+    for d in days[:-keep]:
+        shutil.rmtree(os.path.join(base, d))
+        print(f'prune snapshots/{d}')
+
+
 def main():
     index = {'date': TODAY, 'collected_at': dt.datetime.now(KST).strftime('%Y-%m-%d %H:%M KST'), 'items': []}
     for name, desc, url, kind in SOURCES:
@@ -186,6 +198,7 @@ def main():
     json.dump(index, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     ok = sum(1 for i in index['items'] if i.get('status') == 200)
     print(f'collected {ok}/{len(index["items"])} -> {OUT}')
+    prune_snapshots()
     return 0
 
 

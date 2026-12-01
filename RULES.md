@@ -23,12 +23,12 @@ MODE: edit
 - `news/last_run.txt` — 마지막 실행 시각 (검색 기간의 시작점)
 - `archive/YYYY-MM-DD_vN.xlsx` — 버전 올릴 때 이전 엑셀 사본
 - `evidence/` — 원문 PDF 등. `KPX_YYYY-MM_수요자원시장현황.pdf`(원문)·`.txt`(붙임 통계 전체)는 GitHub Actions가 새 보고서가 올라올 때 자동 저장
-- `snapshots/YYYY-MM-DD/` — GitHub Actions가 매주 월요일 09:30 KST 수집한 1차 원문 게시판 텍스트 (§1-0)
+- `snapshots/YYYY-MM-DD/` — GitHub Actions가 매주 월요일 새벽(00:07 KST 예약) 수집한 1차 원문 게시판 텍스트 (§1-0). 최근 5주치만 남기고 자동 삭제(지난 것은 git 이력에 있음)
 
 준비: `pip install openpyxl` (없으면).
 
 ## 1-0. 원문 스냅샷 먼저 읽기 (클라우드에서 한전·전력거래소·정부 사이트 직접 접속이 차단되므로)
-- GitHub Actions가 매주 월요일 09:30 KST에 `scripts/collect.py`로 1차 원문 게시판을 받아 `snapshots/YYYY-MM-DD/*.txt`에 저장한다 (`index.json`에 URL·상태·제목).
+- GitHub Actions가 매주 월요일 새벽(00:07 KST 예약)에 `scripts/collect.py`로 1차 원문 게시판을 받아 `snapshots/YYYY-MM-DD/*.txt`에 저장한다 (`index.json`에 URL·상태·제목).
 - 루틴은 스냅샷을 통째로 읽지 말고 **`diff -u snapshots/<직전 스냅샷 폴더> snapshots/<오늘>`로 새로 생긴 줄만** 본다(직전 폴더 = 오늘 이전의 가장 최신 날짜 폴더; 없을 때만 오늘 폴더의 `grep -n '20[0-9][0-9][./-]'`로 날짜 있는 줄만 훑는다). 이것이 §1 표의 1·2·5·6번 확인 수단이다. 스냅샷은 이미 게시판 목록 구간만 잘라 저장되어 있다.
 - 토큰 절약 규칙: 파일 전체 Read 금지(diff·grep 결과만), 같은 검색어 반복 금지, WebSearch는 아래 4개로 제한한다 — "전기요금 개편 OR 인상 OR 인하 (이번 주)", "에너지캐시백 한전 (이번 주)", "국민DR OR 플러스DR OR 수요반응 (이번 주)", "히트펌프 전기요금 OR 계시별 요금 (이번 주)". 한전·전력거래소 게시판은 스냅샷 diff로 충분하므로 검색하지 않는다.
 - **DR 수치는 `snapshots/<오늘>/kpx_dr_report.txt`로 확인한다** (전력거래소 최신 「수요자원거래시장 현황」 붙임 통계의 최신 연도 블록: 참여고객·자원·RBP·플러스DR 단가·월별 감축/증대량·정산금). 첫 머리 `# … 게시물:` 줄의 제목이 엑셀 `DR_수요반응` A2의 보고서와 다르면 새 보고서다 → 이 파일과 `evidence/KPX_YYYY-MM_수요자원시장현황.txt`를 근거로 §3에 따라 갱신한다(PDF 본문을 직접 열 필요 없음; 쪽번호가 필요하면 PDF는 evidence에 있음). 같으면 DR 수치 변경 없음.
